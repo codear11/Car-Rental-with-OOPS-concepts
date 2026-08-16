@@ -110,10 +110,11 @@ class carRentalSystem{
 
     public void rentCar(Car car , Customer customer , int days){
         if(car.isAvailable()){
-            car.rent();
+            car.rent();  
             rentals.add(new Rental(car,customer,days));
         }
-        else{
+        else
+        {
             System.out.println("Car is not available for rent.");
         }
     }
@@ -127,16 +128,20 @@ class carRentalSystem{
                 break;
             }
         }
-        if(rentalToRemove != null){
+        if(rentalToRemove != null)
+        {
             rentals.remove(rentalToRemove);
         }
-        else{
+        else
+        {
             System.out.println("Car was not rented!");
         }
     }
-    public void menu(){
+    public void menu()
+    {
         Scanner sc = new Scanner(System.in);
-        while(true){
+        while(true)
+            {
             System.out.println("=== Car Rental System ===");
             System.out.println("1. Rent a Car");
             System.out.println("2. Return a Car");
@@ -157,8 +162,12 @@ class carRentalSystem{
                         System.out.println(car.getCarID() + "-" + car.getBrand() + " " + car.getModel());
                     }
                 }
-                System.out.print("\nEnter the car ID you want to rent:");
+                System.out.print("\nEnter the car ID you want to rent: ");
                 String carId = sc.nextLine();
+
+                System.out.println("\n Enter the numbr of days for rental: ");
+                int rentalDays = sc.nextInt();
+                sc.nextLine();
 
                 Customer newCustomer = new Customer("CUS" + (customers.size()+1),customerName);
                 addCustomer(newCustomer);
@@ -183,7 +192,7 @@ class carRentalSystem{
                     String confirm = sc.nextLine();
 
                     if(confirm.equalsIgnoreCase("Y")){
-                        rentalCar(selectedCar , newCustomer , rentalDays);
+                        rentCar(selectedCar , newCustomer , rentalDays);
                         System.out.println("\n Car Rented Successfully.");
                     }
                     else{
@@ -193,6 +202,7 @@ class carRentalSystem{
                 else{
                     System.out.println("\nInvalid car selection or car does not available for rent.");
                 }
+            }
                 else if(choice == 2){
                     System.out.println("\n == return a Car ==\n");
                     System.out.println("Enter the car ID you want to return: ");
@@ -221,6 +231,10 @@ class carRentalSystem{
                             System.out.println("car was not rented or rental information is missing.");
                         }
                     }
+                    else{
+                        System.out.println("Invalid car ID or car is not rented.");
+                    }
+                }
                     else if(choice == 3){
                         break;
                     }
@@ -237,12 +251,11 @@ class carRentalSystem{
                 Car car1 = new Car("C001","Toyota","Camry",60.0);
                 Car car2 = new Car("C002","Honda","Accord",70.0);
                 Car car3 = new Car("C003","Mahindra","Thar",150.0);
-                rentalSystem.addcar(car1);
-                rentalSystem.addcar(car2);
-                rentalSystem.addcar(car3);
+                rentalSystem.addCar(car1);
+                rentalSystem.addCar(car2);
+                rentalSystem.addCar(car3);
 
                 rentalSystem.menu();
             }
         }
-    }
-}
+    
